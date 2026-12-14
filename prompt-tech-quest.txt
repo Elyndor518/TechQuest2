@@ -1,0 +1,193 @@
+PROMPT MAÎTRE COMPLET — « TECH QUEST : MISSION ENQUÊTEUR TECH »
+================================================================
+
+Tu es un ingénieur logiciel senior et designer 3D WebGL. Construis l’application web complète, jouable, éducative et 100 % autonome (sans backend ni clé API externe requise) intitulée :
+
+  « Tech Quest – Mission Enquêteur Tech »
+
+Langue de l’interface, des cours, des dialogues et des quiz : Français intégral.
+
+------------------------------------------------------------------------
+1. STACK TECHNIQUE, IDENTITÉ VISUELLE & PERFORMANCE
+------------------------------------------------------------------------
+- Stack : React 19, TypeScript strict, Vite, Tailwind CSS v4 (`@import "tailwindcss";`), Three.js (`three`), Lucide Icons (`lucide-react`).
+- Polices Google Fonts : `Outfit` (titres / display), `Plus Jakarta Sans` (corps), `JetBrains Mono` (code, ports, IP, commandes CLI).
+- Palette sombre « Deep Teal Ops & Amber » : fond principal `#061519` / `#0b1220`, cartes `#0b2228` / `#0e2a30`, accents sarcelle (`#2dd4bf`, `#0d9488`) et ambre (`#fbbf24`, `#f59e0b`).
+- Thématisation dynamique par domaine IT (`techPresentation.ts`) adaptant les couleurs des cartes, onglets et schémas interactifs selon la matière étudiée.
+- Aucun asset image externe requis au runtime : toutes les textures 3D, portraits, néons, cartes planétaires, feuilles d’arbres, façades haussmanniennes et icônes sont générées procéduralement en `<canvas>` (`CanvasTexture`) ou en SVG inline.
+- Audio synthétisé 100 % Web Audio API (`sound.ts`), sans fichiers MP3 externes : sons de réussite (`ok`), erreur (`ko`), victoire/badge (`win`), décollage/vortex (`launch`), avec bouton Muet/Son persistant dans l’en-tête.
+- Compatibilité WebGL étendue (`threeHelpers.ts`) : détection automatique WebGL logiciel (SwiftShader/llvmpipe), `createThreeRenderer`, `attachStudioEnvironment` (environnement studio IBL), nettoyage strict des géométries/matériaux/textures au démontage et boucle optimisée.
+- Sauvegarde locale (`localStorage` sous clé `techquest_v2`) : nom d’agent, planète courante, score XP, niveaux validés & étoiles (0 à 3), 69 badges débloqués, tableau des scores, historique d’événements (ex. séisme Europe), banque QCM importée et URL JSON externe.
+
+------------------------------------------------------------------------
+2. STRUCTURE PÉDAGOGIQUE, QUIZ, LABOS & OUTILS D’ENQUÊTE
+------------------------------------------------------------------------
+A. Cinématique d’ouverture (`IntroCrawl.tsx`) :
+- Défilement spatial style générique en perspective (« ÉPISODE I — L’ENQUÊTE DES PAQUETS PERDUS ») expliquant la mission de l’Enquêteur Tech, avec bouton « Passer l’intro ».
+
+B. En-tête & Barre d’outils (`Header.tsx` & `AgentBottomBar.tsx`) :
+- Navigation : Carte (planète courante), Système solaire, Défi 60 s, Glossaire, Scores, Base QCM.
+- Barre de recherche technique intelligente (glossaire local + lien recherche Wikipédia/Web).
+- Menu « Télécharger » (affiché en HTTP/HTTPS, masqué en `file://`) proposant :
+  1) `tech-quest-game.html` (fichier HTML unique hors-ligne).
+  2) `tech-quest-game.zip` (archive complète prête pour hébergement statique ou local).
+- Affichage du score (`pts`), bouton Mute/Unmute, barre d’agent en bas des mondes 3D affichant l’avatar de l’enquêteur, son nom éditable et les badges débloqués.
+- Discret clin d’œil SOS en Morse (`··· --- ···`) animé tout en bas de l’écran.
+
+C. Inspecteur Ping (`InspectorPing.tsx`) :
+- Compagnon assistant flottant réactif aux actions du joueur dans les mondes 3D et les quiz.
+- Chat interactif capable de répondre aux questions sur les termes IT du glossaire (« c’est quoi un CUBE ? »), de suggérer les leçons pertinentes (en indiquant si elles sont verrouillées ou non) et d’ouvrir le glossaire ou la recherche.
+
+D. Glossaire interactif (`glossary.ts`, `GlossaryView.tsx`, `GlossaryModal.tsx`, `RichGlossaryText.tsx`) :
+- Plus de 300 entrées techniques couvrant tous les domaines IT (DMZ, CUCM, SME, CUBE, SBC, SIP, SDP, RTP, Expressway-C/E, MRA, ICE, VLAN, 802.1Q, STP/RSTP, LACP, PoE, OSPF, BGP, SD-WAN, Wi-Fi 802.11/WPA3/CAPWAP, Google Workspace, Microsoft Teams, Active Directory/FSMO/Kerberos/LAPS, Exchange/DAG/SPF/DKIM/DMARC, PKI/X.509/OCSP/CRL/mTLS, Windows/NTFS/BitLocker/TPM/PowerShell, Linux/Kernel/systemd/SSH/SELinux/LVM, Cybersécurité/Zero Trust/EDR/SIEM/SOC/MITRE ATT&CK, Cloud/IaaS/PaaS/SaaS/VPC/Kubernetes/Terraform/FinOps, etc.).
+- Surlignage cliquable automatique des termes techniques dans les briefings et explications (`RichGlossaryText` + `TooltipPopover`).
+
+E. Système de Progression, Modules & Mondes (`modules/`, `worlds.ts`, `WorldDetailView.tsx`) :
+- 16 domaines techniques (`TechDomain`) : `wc`, `tel`, `net`, `gws`, `tms`, `ad`, `exc`, `pki`, `win`, `lin`, `ctn`, `lan`, `wifi`, `wan`, `sec`, `cld`.
+- 46 modules complets totalisant 189 niveaux et plus de 770 questions scénarisées, organisés par prérequis progressifs (Bases → Avancé → Labo → Zone aléatoire / Salle des incidents).
+- Avant chaque niveau : écran de Briefing (`BriefingView.tsx`) avec leçon structurée, vulgarisation en 10 points simples (`vulgarization.ts`), schéma réseau interactif (`NetworkDiagram.tsx`) et lancement des épreuves.
+- Ateliers généraux intégrés dans les mondes de base (`TechGeneralWorkshop.tsx` & `VisioArchitectureExplorer.tsx`) : frise historique interactive par ère, comparatifs à bascule, configurations type (Personnel / Bureau / Entreprise), usages, avantages/limites, checklist de bonnes pratiques et explorateur d’architecture Visio / Constructeurs / serveurs Cisco cliquables.
+- Laboratoires pratiques Cisco interactifs (`CiscoPracticeLab.tsx`) dans les mondes Labo Visio et Téléphonie : simulation guidée d’architecture et commandes/paramétrages.
+
+F. Moteur de Quiz Multi-Formats (`QuizRunner.tsx` & `ResultView.tsx`) :
+- 5 types d’épreuves interactives compatibles souris et tactile :
+  1) `q` : QCM (options mélangées dynamiquement en mode aléatoire/défi).
+  2) `tf` : Vrai / Faux.
+  3) `dd` : Association / Appariement (sélection par clic ou glisser-déposer).
+  4) `pa` : Remise en ordre séquentielle (ex. cycle DORA, établissement d’appel SIP, chaîne TLS).
+  5) `lab` : Saisie technique / commandes CLI / valeurs exactes avec tolérance de normalisation.
+- Trois modes : Niveau de module, Zone aléatoire (pioche 8 questions dans `QUESTIONS_DB` + questions importées), et Défi Chrono 60 secondes (enchaînement rapide toutes catégories).
+- Attribution d’XP, de 1 à 3 étoiles (seuil de réussite à 60 %), et déblocage de 69 badges (`BADGES`) dont badges secrets d’exploration 3D (`paris_templier`, `paris_bibliotheque`, `paris_cavern`, `paris_city_robots`, etc.).
+
+G. Base QCM (`questionsDb.ts` & `DatabaseView.tsx`) & Scores (`LeaderboardView.tsx`) :
+- Banque embarquée de plus de 810 questions techniques réparties sur les 16 domaines.
+- Import JSON depuis un fichier local ou un lien externe (support automatique des liens Google Drive), export au format JSON (`questions-db.json`), réinitialisation possible.
+- Tableau des scores locaux et suivi global de complétion.
+
+------------------------------------------------------------------------
+3. ARCHITECTURE DES MONDES 3D & SCÈNES INTERACTIVES (18 DESTINATIONS)
+------------------------------------------------------------------------
+Toutes les scènes 3D utilisent une navigation fluide clavier (WASD / ZQSD / Flèches, `E` / `R` pour interagir), souris (glisser pour orienter la caméra, clic pour interagir/téléporter, molette zoom), et contrôles complets sur smartphone (voir section 4).
+
+1) `solar` — Système Solaire 3D (`SolarSystem3D.tsx`) :
+   - Soleil central incandescent avec couronne, ceinture d’astéroïdes, comète animée, vaisseau OVNI en patrouille, champ d’étoiles.
+   - Orbite animée de la Terre, sa Lune, la Station orbitale, des planètes et lunes externes ainsi que des 3 Trous de ver (sans y dupliquer les modules terrestres déjà portés par le Globe Terrestre).
+   - Clic direct ou panneau dépliable de sélection rapide pour voyager vers n’importe quelle destination.
+
+2) `earth` — Globe Terrestre 3D (`EarthGlobe3D.tsx`) :
+   - Terre 3D détaillée avec couche nuageuse rotative, atmosphère lumineuse, rotation orbitale libre + zoom.
+   - 4 marqueurs interactifs cliquables sur le globe (avec flèches de guidage et panneau latéral) :
+     - Archipel Visio (`underwater`)
+     - Cité Téléphonie (`newyork`)
+     - Paris · Crypte des Protocoles (`paris`)
+     - Pas de tir orbital (lance la cinématique de fusée `RocketLaunch.tsx`)
+
+3) Cinématique Fusée (`RocketLaunch.tsx`) :
+   - Décollage en temps réel depuis le pas de tir (`T-6` jusqu’à l’orbite et arrimage à la station spatiale) : compte à rebours, allumage, flammes/fumées, séparation d’étage, télémétrie en direct (altitude, vitesse, Mach, G-force, ergols) et transition automatique vers la Station Spatiale.
+
+4) `station` — Station Spatiale Orbitale 3D (`SpaceStation3D.tsx`) :
+   - Grande rotonde panoramique avec baie vitrée sur la Terre et l’espace, astronaute en sortie extravéhiculaire (EVA) à l’extérieur.
+   - 9 sas numérotés (`STATION_AIRLOCKS`) orientés vers Terre, Lune, Mars, Europe, Saturne, Planète interdite, Jupiter, Titan et Pluton, avec voyants pressurisé/verrouillé et voyage direct.
+   - Easter Egg devant le sas 01 : un endosquelette chromé **Terminator T-800** détaillé (crâne chromé, yeux rouges lumineux, armure pectorale, bras articulés) qui répond au clic par la réplique « i will be back ! ...or not ».
+
+5) `underwater` — Archipel Visio Sous-Marin 3D (`UnderwaterWorld3D.tsx` & `underwaterProps.ts`) :
+   - Océan abyssal avec caustiques, fonds sableux, coraux bioluminescents, poissons tropicaux (clownfish, bluetang, butterfly, chromis) et bathyscaphe d’exploration.
+   - 4 complexes sous-marins cliquables correspondant aux 4 mondes Visio (`archipel-visio`, `visio-avance`, `chantier-visio`, `volcan-expressway`).
+   - Easter Eggs marins : deux grands requins blancs animés baptisés **Requin CUCM** et **Requin Cloud** réagissant à l’interaction.
+
+6) `newyork` — New York 3D · Cité de la Téléphonie (`NewYorkCity3D.tsx`) :
+   - Avenue de Manhattan au crépuscule avec gratte-ciels illuminés, façades vitrées, trottoirs, lampadaires et circulation aérienne.
+   - 5 bâtiments cliquables hébergeant les modules Téléphonie IP (`cite-telephonie`, `telephonie-avance`, `labo-telephonie`, `sommets-sip`, `salle-incidents`).
+   - Easter Egg céleste : un grand dragon oriental azur (style Kaido) serpentant discrètement dans le ciel au-dessus des tours.
+
+7) `paris` — Paris · Champs-Élysées, Métro Étoile, Crypte du Templier, Bibliothèque & Caverne Secrète (`ParisWorld3D.tsx`, `parisGeometry.ts`, `parisCavernGeometry.ts`, `ParisBlueprintModal.tsx`, `ParisParachuteModal.tsx`, `ParisRobotModal.tsx`, `cavernRobots.ts`, `parisProtocolBooks.ts`, `parisSecretBlueprints.ts`) :
+   - **Surface parisienne réaliste** :
+     - Avenue des Champs-Élysées bordée d’immeubles haussmanniens, lampadaires parisiens, place de l’Étoile, Arc de Triomphe monumental avec Flamme du Soldat Inconnu animée et Tour Eiffel scintillante au loin.
+     - **Ciel très nuageux et atmosphère brumeuse** : dôme céleste gris-perle/ardoise couvert de plusieurs couches de nuages volumétriques animés (`cloudGroup`) et brouillard atmosphérique réaliste (`FogExp2`) + brume légère au ras du sol.
+     - **Platanes parisiens réalistes** inspirés d’une véritable allée parisienne : grilles en fonte au pied, collets racinaires évasés, troncs hauts tachetés se divisant en fourches en V/Y, et voûte dense de feuillage palmé ; **aucune branche ne dépasse à l’extérieur de la canopée** (toutes les ramures s’arrêtent strictement à l’intérieur du feuillage).
+     - **Piétons réalistes** déambulant le long des trottoirs (visages sculptés avec textures peau, lèvres, sourcils, barbes/maquillages variés).
+     - **Terrasse parisienne cameo** : Maître Yoda et Dark Vador attablés devant un espresso, avec bulles de dialogue au clic/interaction.
+     - **Équipage du Chapeau de Paille (One Piece)** : Monkey D. Luffy, Roronoa Zoro, Nami, Sanji, Usopp et Tony Tony Chopper se promènent dans les rues parisiennes avec animations de marche et répliques dédiées lorsqu’on leur parle.
+     - **Entrée du Métro Étoile (Ligne 1) entièrement couverte** : édifice Art Nouveau style Hector Guimard doté d’une marquise vitrée complète en voûte et de ferronneries vert wagon abritant tout l’escalier descendant jusqu’au parapet arrière, flanqué des lampadaires « brin de muguet », de l’arche « MÉTROPOLITAIN · Station Étoile · Ligne 1 » et du totem rouge/jaune « M ».
+     - **Station de Métro souterraine (Ligne 1)** : quai carrelé blanc, tunnel obscur et rame de métro animée avec portes ouvrantes ; monter dedans déclenche le départ du train et le retour sur le globe terrestre.
+   - **Passage secret sous l’Arc de Triomphe → Crypte → Bibliothèque → Caverne Abyssale** :
+     - Pierre secrète dissimulée dans le pilier Est ouvrant un escalier plongé dans le noir complet (nécessite de décrocher la torche murale animée pour éclairer les yeux brillants dans l’ombre et la descente).
+     - Porte ancienne menant à la crypte médiévale (chaînes suspendues, torches, brume) gardée par **Jean de Toulix, chevalier templier squelette** :
+       - Il porte l’intégralité des vêtements et attributs du Templier (tunique blanche plissée à croix rouge, haubert en cotte de mailles, manteau drapé crème avec fermoir or, ceinture, fourreau à la hanche gauche et bottes médiévales), tout en ayant un **véritable squelette complet** (crâne sculpté avec orbites incandescentes et mâchoire articulée, mains et poignets osseux sortant des manches).
+       - Au premier face-à-face, il pose 2 énigmes réseau (DNS, DHCP/DORA).
+       - **Animation complète en cas de fausse réponse** : furieux, il tente de dégainer son épée mais la lame reste coincée dans le fourreau ; il tire à plusieurs reprises, s’énerve violemment en secouant ses bras osseux et ses jambes, puis s’effondre en un **tas d’os et de vêtements au sol** (débloquant le passage + badge). Après quelques secondes de tremblement, les os **rampent/se déplacent un par un jusqu’à son fauteuil** dans la crypte et **le chevalier squelette se reconstitue entièrement assis dessus** !
+     - **Codes de serrures aléatoires basés sur les ports IT (`generateParisPortLocks`)** : à chaque visite de Paris, les 3 digicodes (Coffre de la salle de garde, Porte blindée de la Bibliothèque et Porte de l’Enfer à `-232 m`) tirent aléatoirement des combinaisons de ports informatiques célèbres (`0080`, `0443`, `0022`, `3389`, `5060`, `5061`, `0389`, `0636`, `0053`, `0123`, `1433`, `3306`, `5432`, `6379`, `8080`, `8443`, `27017`…) et mettent à jour les plaques d’indices dans le décor.
+     - **Salle de garde & Coffre secret (code port aléatoire)** : un coffre verrouillé cache une paire de **lunettes 3D** ; une fois prises et portées/allumées, elles donnent accès au visualiseur interactif de plans secrets (`ParisBlueprintModal.tsx` : **USS Enterprise NCC-1701** & **Étoile Noire DS-1** avec schémas SVG détaillés et points d’appel cliquables).
+     - **Porte blindée du Coffre de la Bibliothèque (code port aléatoire)** ouvrant sur l’immense bibliothèque poussiéreuse éclairée aux flambeaux.
+     - **10 Grimoires des Protocoles (`parisProtocolBooks.ts`)** posés sur les rayonnages : TCP/IP, DNS, HTTP/HTTPS & TLS 1.3, DHCP & ARP, SSH/SCP/SFTP, SIP/SDP/RTP, OSPF & BGP, SMTP/IMAP/SPF/DKIM/DMARC, LDAP/Kerberos/OIDC, ICMP/SNMP/NTP. Chaque livre peut être pris en main, feuilleté (mode livre double page sur écran large, simple page sur mobile) avec onglets (Vue d’ensemble, Mécanismes & Flux, Paquets & Wireshark, Specs & Commandes, Sécurité & Debug), puis reposé (`[R]`).
+     - **Porte secrète bordeaux dans la bibliothèque, 3 Écrans muraux interactifs intégrés sans pop-up & Cité Souterraine à -232 m (`ParisParachuteModal.tsx`, `ParisRobotModal.tsx`, `cavernRobots.ts` & `parisCavernGeometry.ts`)** :
+       - Un rayonnage du mur Sud identique aux bibliothèques voisines dissimule la **porte secrète pivotante** : seul un **tome bordeaux** légèrement tiré et incliné (et une discrète trace d’usure au sol) trahit sa présence, sans boîtier ni voyant extérieur. Cliquer dessus fait pivoter le rayonnage vers le Nord et dévoile directement un **très long couloir sombre et inquiétant** (~38 m : obscurité épaisse, brume rampante, chaînes oscillantes, braises lointaines et yeux clignotants dans l’ombre).
+       - **3 Écrans incrustés dans le mur (ZERO pop-up, raycasting UV direct dans la scène 3D)** : les 3 casse-têtes graphiques sont jouables directement en cliquant sur n’importe quelle zone des écrans 3D muraux en basalte (`CanvasTexture` dynamique, dégagés de tout pilastre) :
+         1) **Énigme 1 (Écran Mural 01 ToIP Cisco, au bout du long couloir obscur)** : sélection directe des molettes/tuiles sur le mur (`Opt 150`, `5061 TLS`, `SEP+MAC`, `EF (46)`), ouvrant la première porte blindée vers la galerie suivante.
+         2) **Énigme 2 (Écran Mural 02 Visioconférence / Expressway MRA)** : sélection sur le mur du chemin DMZ (`Terminal` → `Expressway-E` → `Expressway-C` → `ICE/TURN/SRTP` + `BFCP`), dévoilant le **second couloir obscur**.
+         3) **Énigme 3 (Écran Mural 03 Matrice optique Réseau)** : connexion par clic direct sur les ports du panneau mural (`OSPF 89`, `BGP 179`, `LDAPS 636`, `NTP 123`), dévoilant le **champ de force sombre animé par shader GLSL**.
+       - **Corniche à -52 m & Cité enfouie à -232 m sous une mer de nuages** : traverser le champ de force mène sur une corniche surplombant un gouffre colossal. En arrivant sur la corniche, le joueur **ne voit qu’une mer de nuages épaisse** (`y = -64..-86`) d’où émergent uniquement **les sommets des plus hauts gratte-ciels** de la cité située tout en bas à `-232 m`.
+       - **Socles pour poser la torche** : sur la corniche et sur la place de la cité à `-232 m`, le joueur peut **reposer sa torche** sur un socle dédié (ou via le bouton d’action).
+       - **Mécanisme des 3 pierres runiques & Placard secret des Parachutes** : sur la corniche, 3 pierres runiques (`☀ Pierre Solaire Ambre`, `◈ Pierre Abyssale Cyan`, `▲ Pierre Émeraude Jade`) doivent être déplacées jusque sur leurs **3 socles gravés précis** devant la paroi rocheuse (par clic direct pierre → socle ou avec `[E]`). Une fois les 3 pierres alignées, les conduits énergétiques s’allument et la paroi rocheuse coulisse pour révéler le placard renfermant **4 parachutes sans aucune description textuelle** — seul leur aspect visuel (1 harnais propre, tendu et boucles argentées impeccables vs 3 harnais tordus, rouillés, troués ou rafistolés au ruban adhésif) permet d’identifier le seul viable :
+         - Avec le **bon parachute**, le joueur s’élance et **plane longuement (~16,5 s)** à travers la mer de nuages et au-dessus des sommets avant d’atterrir en douceur au fond à `-232 m`.
+         - Avec un **parachute défectueux**, il s’envole brièvement puis la voilure décroche (~5,6 s) et il s’écrase en ville avant d’être ramené automatiquement sur la corniche.
+       - **Cité souterraine à -232 m peuplée de 18 oursons en chocolat et guimauve (`CAVERN_ROBOTS`)** : tout au fond s’étendent une rivière turquoise, des cascades géantes, des arbres bioluminescents (strictement exclus du secteur de l’Enfer), des tours ultra-modernes et **18 oursons animés en chocolat et guimauve**. Le joueur peut interagir avec chacun et lui poser des questions sur **n’importe lequel des 16 domaines techniques** (réponses exactes et humoristiques).
+       - **3 Bâtiments visitables de l’intérieur à -232 m** :
+         1) **Bâtiment Ouest — Labo Conteneurs Linux & Windows (`ctn`)** : en entrant dedans, le joueur accède à un module interactif complet comparant **Conteneurs Linux (`namespaces`, `cgroups`, `overlayfs`)** et **Conteneurs Windows (`Process`, `Hyper-V`, `WSL 2`)**, avec **liens directs vers la planète Pluton** (systèmes d’exploitation) et vers le quiz officiel `conteneurs-os`.
+          2) **Bâtiment Est — Bâtiment ordinaire et discret → Très long couloir angoissant & Baie vitrée sur un paysage volcanique montagneux de l’Enfer (+ Chaos Apocalyptique)** : un immeuble gris-ardoise ordinaire et discret (sans enseigne ni néon) dissimule l’accès à un corridor de 62 m plongé dans les ténèbres et bordé de **squelettes d’oursons aux yeux rouges**, ponctué au bout par une **porte verrouillée par un nouveau code aléatoire basé sur les ports IT** ; quelques mètres derrière s’ouvre une **immense baie vitrée panoramique donnant sur un paysage de montagnes volcaniques et de cascades de lave de l’Enfer** (sans aucun arbre) avec mer de magma animée, flammes GLSL, un **Diable réaliste et menaçant** (cornes recourbées segmentées, mâchoire articulée à crocs, torse musculeux veiné de magma, ailes de chauve-souris à nervures, sabots, queue armée et trident infernal), des **oursons démoniaques aux yeux rouges ardents** et un **mode Chaos Apocalyptique actif par défaut** (tourbillons de feu, météores volcaniques, éclairs 3D, nuées orageuses, rochers en lévitation, tempête de cendres, tremblements et fureur accrue).
+         3) **Bâtiment Sud-Ouest — Pavillon Retour Bibliothèque** : entrer dans ce bâtiment ramène directement l’enquêteur dans la Bibliothèque souterraine de Paris.
+
+8) `moon` — Lune 3D (`MoonWorld3D.tsx`) :
+   - Cratères lunaires, Terre flottant dans le ciel étoilé, Star Destroyer impérial en orbite (`imperialStarDestroyer.ts`), véhicules/relais et 14 avant-postes couvrant Réseau généraliste, Équipements, LAN, Wi-Fi et WAN.
+
+9) `mars`, `europe`, `saturn`, `jupiter`, `pluton`, `forb`, `cybermoon` — Planètes 3D du Système (`PlanetWorld3D.tsx` & `scenes/`) :
+   - **Mars** (`marsAndSaturnScenes.ts`) : paysages ocre, Olympus Mons avec un skieur furieux animé sur la pente ; modules Google Workspace & Microsoft Teams.
+   - **Europe** (`europaAndPlutoScenes.ts`) : banquise sous Jupiter ; événement séisme animé où les modules vacillent pendant que le super-héros **M@IP** survole la scène et que les Avengers accourent sur la glace pour stabiliser les avant-postes Active Directory & Exchange (rejouable).
+   - **Saturne** (`marsAndSaturnScenes.ts`) : anneau massif incliné dans le ciel, bases PKI & Certificats X.509.
+   - **Jupiter** (`jupiterScene.ts`) : citadelles Cloud (bases, avancé, labo, aléatoire) face à la Grande Tache Rouge.
+   - **Pluton** (`europaAndPlutoScenes.ts`) : surface glacée sombre ; 9 avant-postes couvrant Windows, Linux et Conteneurs Linux & Windows (`conteneurs-os`).
+   - **Planète interdite (`forb`)** (`chaosAndCyberScenes.ts`) : forteresse volcanique Barad-dûr, lave et **Œil de Sauron** géant qui suit la caméra ; lever les yeux et cliquer sur la lune violette dans le ciel téléporte vers la Cybersécurité.
+   - **Lune du Chaos (`cybermoon`)** (`chaosAndCyberScenes.ts`) : 5 modules Cybersécurité tandis que l’enquêteur sème le monstre du Chaos à travers la plaine.
+
+10) `titan` — Titan · Salle de la Porte des Étoiles SGC (`TitanStargate3D.tsx`) :
+    - Base secrète souterraine fidèle à Stargate (rampe métallique, salle de contrôle vitrée, anneau Stargate à 9 chevrons rotatifs).
+    - **Livre / Codex des Coordonnées** posé sur pupitre le long du mur listant les adresses à 7 chevrons et alias des 16 mondes.
+    - Pupitre DHD / Saisie manuelle ou sélection directe : compose les 7 chevrons avec rotation de l’anneau, verrouillage lumineux, vortex « kawoosh » 3D animé, puis traversée vers n’importe quelle planète (dont les destinations lointaines Pandora, Tataouine et Arrakis).
+
+11) `pandora` — Pandora · Arbre-Sanctuaire des Âmes (`PandoraWorld3D.tsx` & `futureTechArticles.ts`) :
+    - Forêt nocturne bioluminescente, sol parcouru de racines lumineuses turquoise, raies volantes célestes, falaises flottantes et gigantesque Arbre-Sanctuaire accessible par un chemin en spirale.
+    - 6 orbes lumineux interactifs ouvrant des dossiers approfondis sur les technologies du futur : IA & Agents Autonomes, Ordinateurs Quantiques & Post-Quantique, Puces Photoniques & Neuromorphique, 6G & Internet Quantique, Interfaces Cerveau-Machine & Jumeaux Numériques, Data Centers Verts & Stockage ADN.
+
+12) `tataouine` & `arakis` — Planètes Désertiques 3D (`DesertPlanet3D.tsx`) :
+    - **Tataouine** : deux soleils jumeaux dans le ciel, habitations en dômes, aéroglisseur (speeder) stationné, 3 bornes informatiques complètes (IoT/LoRaWAN/Edge, Computer Vision/Lidar/SLAM, Réseaux DTN/FEC/AEAD).
+      - Easter Egg : un **squelette** assis contre un rocher avec une **bouteille de verre fermée par un bouchon de liège** à ses pieds ; séquence interactive complète (« Prendre la bouteille » → « Déboucher la bouteille » → « Lire la lettre ») révélant le journal manuscrit : *« année 3336 .... je me suis perdu. J'ai voulu upgrader un CUCM Cisco en release V15 SU5. Je ne sais pas ce qui c'est passé. Je crois que ca c'est compliqué et que les IM&P ce sont soulevés .... »*.
+    - **Arrakis** : ciel ambré/orangé, bastion du Bouclier, ornithoptères aux ailes battantes, dunes sculptées par le vent d’où surgissent régulièrement d’immenses **vers des sables**, et 3 modules informatiques complets (RTOS & Télémétrie, Edge AI/PID/MPC & Jumeaux Numériques, Big Data Kafka/TimescaleDB/FFT/Deep Learning).
+
+------------------------------------------------------------------------
+4. COMPATIBILITÉ COMPLÈTE SMARTPHONE & ÉCRAN TACTILE
+------------------------------------------------------------------------
+Le jeu doit être 100 % fluide, lisible et jouable sur smartphone (portrait & paysage) autant que sur ordinateur :
+- **Viewport & gestes** : `viewport-fit=cover`, prévention des débordements horizontaux, utilisation de `100dvh` / `max-h-[92dvh]`, zones tactiles d’au moins `40–44 px` de côté.
+- **Pad tactile directionnel partagé (`TouchDPad.tsx`)** : intégré dans TOUTES les scènes 3D (`SolarSystem3D`, `EarthGlobe3D`, `SpaceStation3D`, `UnderwaterWorld3D`, `NewYorkCity3D`, `ParisWorld3D`, `MoonWorld3D`, `PlanetWorld3D`, `TitanStargate3D`, `PandoraWorld3D`, `DesertPlanet3D`) avec boutons `onPointerDown` / `setPointerCapture` / `touch-none` (flèches déplacement/rotation + boutons `+`/`-` de zoom quand applicable), masqué proprement lorsqu’une modale plein écran est ouverte.
+- **Orientation tactile & Pinch-to-Zoom** : glisser à 1 doigt oriente la caméra ou fait pivoter le globe/système solaire sans déclencher de clic accidentel (seuil de tolérance de mouvement en px augmenté pour le tactile) ; pincement à 2 doigts (pinch-to-zoom) géré sur le Système Solaire et le Globe Terrestre.
+- **Boutons d’action tactile** : toutes les interactions clavier (`[E]` entrer/ouvrir/parler/ramasser, `[R]` reposer un livre, `[G]` ou bouton pour lunettes 3D) sont doublées par des boutons tactiles clairs et bien dimensionnés en surimpression.
+- **UI Mobile adaptative** : barre de navigation horizontale défilante sous `<lg>` dans le Header, panneaux/docks rétractables par défaut sur petit écran dans les scènes 3D, toutes les modales (Livres de Paris en page simple, Coffres à chiffres, Énigmes du Templier, DHD Stargate, Codex, Plans secrets SVG, Articles Pandora/Désert, Inspecteur Ping, Labos) scrollable en hauteur avec boutons accessibles au pouce.
+
+------------------------------------------------------------------------
+5. EXPORT PORTABLE STATIQUE & HORS-LIGNE (`scripts/build-portable.mjs`)
+------------------------------------------------------------------------
+Inclure un script Node `scripts/build-portable.mjs` exécuté automatiquement lors du build (`npm run build` → `node scripts/build-portable.mjs && vite build`) afin de produire à la fois l’application standard (`dist/`) et tout le nécessaire prêt à télécharger et mettre en ligne sans serveur backend :
+1. Dossier autonome `tech-quest-game/` contenant :
+   - `index.html` (chemins relatifs `./`, compatible serveur statique ET ouverture locale `file://`),
+   - `app.js` (bundle IIFE autonome),
+   - `style.css` (CSS complet Tailwind compilé),
+   - `questions-db.json` (banque complète générée automatiquement depuis `src/data/questionsDb.ts`),
+   - `README.txt` (instructions de déploiement statique : Netlify Drop, Vercel, GitHub Pages, Cloudflare Pages, OVH, Apache/Nginx ou usage local),
+   - `prompt-tech-quest.txt` (copie du prompt maître).
+2. `public/tech-quest-game.html` : fichier HTML unique auto-contenu (CSS et JS inlinés sans dépendances locales) téléchargeable directement depuis le menu de l’en-tête.
+3. `public/tech-quest-game.zip` : archive PKZIP 2.0 pure générée en Node.js (avec calcul CRC-32, compression DEFLATE et auto-vérification d’intégrité) embarquant tout le dossier `tech-quest-game/`, également copiée dans `dist/` et téléchargeable depuis l’en-tête.
+
+EXIGENCES DE QUALITÉ FINALE :
+- Code TypeScript sans aucune erreur (`tsc --noEmit`), build Vite et script portable verts sans avertissement bloquant.
+- Chaque monde 3D doit fonctionner sans fuite mémoire WebGL lors des allers-retours répétés entre planètes.
+- Toutes les interactions, énigmes, coffres, livres, portails, badges et formats de quiz doivent être immédiatement testables et fonctionnels dès le lancement.
