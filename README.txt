@@ -10,3 +10,4 @@ Tech Quest – Mission Enquêteur Tech (Dossier prêt pour mise en ligne)
    Ouvrez directement "index.html" dans votre navigateur (ou utilisez le fichier unique "tech-quest-game.html").
 
 (Le fichier questions-db.json est inclus si vous souhaitez importer ou personnaliser votre banque de questions dans Base QCM.)
+Note : En mode statique/hors-ligne, tout le jeu et la base de questions fonctionnent sans serveur. Le mode IA en direct de Mr Ping (questions techniques libres) nécessite le serveur Node.js (server.ts) configuré avec une clé GEMINI_API_KEY côté serveur.
