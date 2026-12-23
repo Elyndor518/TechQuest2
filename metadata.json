@@ -1,0 +1,6 @@
+{
+  "name": "Tech Quest – Mission Enquêteur Tech",
+  "description": "Jeu éducatif interactif sur les réseaux, la visioconférence Cisco, la téléphonie IP, Google Workspace, Active Directory, Exchange, PKI, Windows et Linux.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
